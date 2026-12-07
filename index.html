@@ -1,288 +1,504 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="auto">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>default.</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Default — Restoring the body's basic functions</title>
+<meta name="description" content="Default: restoring the body's basic functions. Sessions of up to 45 minutes, quality over quantity. / Ripristinare le funzioni di base del corpo.">
+<meta name="theme-color" content="#070707" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)">
+<meta property="og:title" content="Default">
+<meta property="og:description" content="Restoring the body's basic functions.">
+<meta property="og:image" content="https://defaultmovement.github.io/default-website/assets/app-icon-512.png">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="apple-touch-icon" href="assets/app-icon-512.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 <style>
-@font-face {
-  font-family: 'Söhne';
-  src: url('https://yourcdn.com/sohne.woff2') format('woff2');
-  font-weight:400;
-  font-style:normal;
+/* ---------- Colori (dalla design spec dell'app) ---------- */
+:root{
+  --bg:#070707; --surface:#111110; --raise:#1a1a19; --line:#262624;
+  --fg:#eeeeeb; --mute:#8d8d88; --faint:#4d4d49;
+  --logo-filter:invert(1);
 }
-
-*{ margin:0; padding:0; box-sizing:border-box;}
-html, body{
-  height:100%;
-  background: linear-gradient(to bottom, #0a0a0a, #111111);
-  color:#f2f2f2;
-  font-family:"Söhne", sans-serif;
-  overflow:hidden;
+@media (prefers-color-scheme: light){
+  :root:not([data-theme="dark"]){
+    --bg:#f6f5f1; --surface:#ffffff; --raise:#ebeae4; --line:#d8d7d0;
+    --fg:#151513; --mute:#66665f; --faint:#b4b3ab;
+    --logo-filter:none;
+  }
 }
-
-.scroll-container{
-  height:100vh;
-  overflow-y:scroll;
-  scroll-snap-type:y mandatory;
-  scroll-behavior:smooth;
+:root[data-theme="light"]{
+  --bg:#f6f5f1; --surface:#ffffff; --raise:#ebeae4; --line:#d8d7d0;
+  --fg:#151513; --mute:#66665f; --faint:#b4b3ab;
+  --logo-filter:none;
 }
-
-/* SECTION */
-section{
-  height:100vh;
-  scroll-snap-align:center;
-  scroll-snap-stop:always;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  position:relative;
-  padding:0 2rem;
+:root[data-theme="dark"]{
+  --bg:#070707; --surface:#111110; --raise:#1a1a19; --line:#262624;
+  --fg:#eeeeeb; --mute:#8d8d88; --faint:#4d4d49;
+  --logo-filter:invert(1);
 }
+:root{ color-scheme: dark light; }
+:root[data-theme="dark"]{ color-scheme: dark; }
+:root[data-theme="light"]{ color-scheme: light; }
 
-/* CONTAINER TESTI */
-.container{
-  max-width:720px;
-  text-align:center;
-  z-index:2;
+/* ---------- Lingua: un solo testo visibile alla volta ---------- */
+html[lang="en"] [lang="it"],
+html[lang="it"] [lang="en"]{ display:none !important; }
+
+/* ---------- Base ---------- */
+*{ margin:0; padding:0; box-sizing:border-box; }
+html{ -webkit-text-size-adjust:100%; scroll-behavior:smooth; }
+body{
+  background:var(--bg); color:var(--fg);
+  font-family:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size:16px; line-height:1.5; font-weight:400;
+  min-height:100vh; overflow-x:hidden;
 }
+.hero, main, footer{ position:relative; z-index:1; }
+a{ color:inherit; }
+.wrap{ width:100%; max-width:640px; margin:0 auto; padding:0 20px; position:relative; }
 
-/* TITOLI */
-h1{
-  font-size:clamp(2.8rem,5vw,4rem);
-  font-weight:600;
-  text-transform:lowercase;
-  margin-bottom:1.5rem;
-  opacity:0;
-  transform:translateY(40px);
-  transition:all .9s ease;
+/* ---------- Testata ---------- */
+.hero{ position:relative; overflow:hidden; padding-bottom:56px; }
+/* Il puntino: cerchio pieno e intero, secondo logo di Default */
+.dot{ display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--fg); flex:none; }
+.dot.big{ width:40px; height:40px; }
+.topbar{
+  position:relative; z-index:1;
+  display:flex; justify-content:flex-end; gap:8px;
+  padding-top:calc(16px + env(safe-area-inset-top));
 }
-h1.visible{ opacity:1; transform:translateY(0);}
-h1 .dot{ font-family:Georgia, serif; font-size:1.2em; vertical-align:super; }
+.pill{
+  font:inherit; font-size:13px; font-weight:500; letter-spacing:.06em; text-transform:uppercase;
+  min-width:44px; height:36px; padding:0 14px;
+  background:transparent; color:var(--fg);
+  border:1px solid var(--faint); border-radius:999px; cursor:pointer;
+}
+.pill:focus-visible, .btn:focus-visible, a:focus-visible{ outline:2px solid var(--fg); outline-offset:3px; }
 
+.brand{ position:relative; z-index:1; margin-top:72px; }
+.logo{ display:block; width:min(74vw, 340px); height:auto; filter:var(--logo-filter); }
+.tagline{
+  margin-top:28px; max-width:18em;
+  font-family:"Archivo", "Inter", system-ui, sans-serif; font-stretch:125%;
+  font-weight:600; letter-spacing:-.02em; line-height:1.1; text-wrap:balance;
+  font-size:clamp(24px, 7vw, 32px);
+}
+.tagline-sub{ margin-top:16px; color:var(--mute); font-weight:300; max-width:24em; }
+
+/* ---------- Sezioni ---------- */
+section.s{ border-top:1px solid var(--line); padding:44px 0 52px; }
+.eyebrow{
+  font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--mute);
+  display:flex; align-items:center; gap:10px; margin-bottom:14px;
+}
 h2{
-  font-size:clamp(1.8rem,3vw,2.4rem);
-  text-transform:uppercase;
-  letter-spacing:.08em;
-  margin-bottom:1.5rem;
-  font-weight:600;
-  opacity:0;
-  transform:translateY(30px);
-  transition:all .9s ease;
+  font-family:"Archivo", "Inter", system-ui, sans-serif; font-stretch:125%;
+  font-weight:600; letter-spacing:-.02em; line-height:1.02; text-wrap:balance;
+  font-size:clamp(34px, 10vw, 52px);
+  margin-bottom:24px; overflow-wrap:anywhere; hyphens:auto;
 }
-h2.visible{ opacity:1; transform:translateY(0); }
+h2.long{ font-size:clamp(26px, 7.4vw, 44px); }
+.body p{ color:var(--mute); font-weight:300; margin-bottom:12px; max-width:34em; }
+.body p.lead{ color:var(--fg); font-weight:400; font-size:18px; line-height:1.4; margin-bottom:16px; }
+.body p.after{ margin-top:22px; }
+.body p.key{ color:var(--fg); font-weight:500; }
 
-/* TESTI */
-p, li{
-  font-size:clamp(1rem,1.4vw,1.15rem);
-  line-height:1.9;
-  font-weight:300;
-  margin-bottom:1rem;
-  opacity:0;
-  transform:translateY(20px);
-  transition:all .9s ease;
+.rows{ list-style:none; margin:14px 0 4px; border-top:1px solid var(--line); }
+.rows li{
+  display:flex; align-items:center; gap:14px;
+  padding:14px 0; border-bottom:1px solid var(--line);
+  font-size:17px; font-weight:400; color:var(--fg);
 }
-p.visible, li.visible{ opacity:1; transform:translateY(0); }
-
-ul{ list-style:none; margin:1rem 0; }
-
-/* LINK */
-a{
-  text-decoration:none;
-  color:white;
-  border-bottom:2px solid rgba(255,255,255,0.3);
-  transition:all .3s ease;
-  font-weight:500;
+.rows li::before{
+  content:""; flex:none; width:6px; height:6px; border-radius:50%; background:var(--fg);
 }
-a:hover{ border-color:white; transform:scale(1.05); }
+.rows.no li{ color:var(--mute); }
+.rows.no li::before{ background:transparent; border:1px solid var(--mute); }
+.label{ margin:26px 0 4px; font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--mute); }
+.label:first-child{ margin-top:0; }
 
-/* SEMICERCHI CHE RIPRENDONO IL GRADIENTE DELLO SFONDO */
-.semi {
-  position:absolute;
-  width:200px;
-  height:200px;
-  pointer-events:none;
-  opacity:0;
-  transition:opacity .6s ease;
-  z-index:1;
-  background: linear-gradient(to bottom, #0a0a0a, #111111); /* stesso gradiente dello sfondo */
-  animation:semiPulse 6s ease-in-out infinite alternate;
+
+/* ---------- 5A Framework ---------- */
+.ring{ display:block; width:min(62vw,240px); height:auto; margin:4px 0 28px; }
+.ring .arc{ fill:none; stroke:var(--fg); stroke-width:14; }
+.ring text{ fill:var(--fg); font-family:"Archivo","Inter",system-ui,sans-serif; font-stretch:125%; font-weight:600; font-size:30px; letter-spacing:-.02em; }
+.cycle{ list-style:none; margin:6px 0 0; border-top:1px solid var(--line); counter-reset:a; }
+.cycle li{ padding:16px 0 18px; border-bottom:1px solid var(--line); counter-increment:a; }
+.cycle h3{
+  display:flex; align-items:baseline; gap:12px;
+  font-family:"Archivo","Inter",system-ui,sans-serif; font-stretch:125%; font-weight:600;
+  letter-spacing:-.02em; line-height:1.1; font-size:clamp(22px,6.4vw,28px); margin-bottom:6px;
+}
+.cycle h3::before{ content:counter(a); font-family:"Inter",system-ui,sans-serif; font-stretch:100%; font-size:12px; font-weight:500; letter-spacing:.12em; color:var(--mute); }
+.cycle p{ margin:0 !important; color:var(--mute); font-weight:300; }
+
+/* ---------- Pulsanti ---------- */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center;
+  min-height:48px; padding:0 28px; border-radius:999px;
+  font:inherit; font-size:16px; font-weight:500; text-decoration:none; cursor:pointer;
+  background:var(--fg); color:var(--bg); border:1px solid var(--fg);
+}
+.btn.ghost{ background:transparent; color:var(--fg); border-color:var(--faint); }
+
+/* ---------- Chiusura ---------- */
+.closing{ border-top:1px solid var(--line); padding:56px 0 24px; }
+.closing .dot.big{ margin-bottom:32px; }
+.closing .row{ display:flex; flex-wrap:wrap; gap:10px; }
+.foot{ margin-top:40px; font-size:12px; color:var(--mute); letter-spacing:.04em; }
+
+/* ---------- Semicerchio ----------
+   Un solo cerchio fisso, mezzo fuori dallo schermo. Cambia lato da una
+   sezione all'altra (alto, basso, destra, sinistra) scivolando via.
+   Si anima solo con transform/opacity: nessuna animazione continua. */
+.semi{
+  --d:220px; --r:110px;
+  position:fixed; top:0; left:0; width:var(--d); height:var(--d); border-radius:50%;
+  background:var(--surface); z-index:0; pointer-events:none; opacity:0;
+  transform:translate3d(calc(50vw - var(--r)), calc(var(--r) * -1), 0);
+  transition:transform .9s cubic-bezier(.4,0,.2,1), opacity .6s ease;
+  will-change:transform;
+}
+.semi[data-pos="top"]{    opacity:1; transform:translate3d(calc(50vw - var(--r)), calc(var(--r) * -1), 0); }
+.semi[data-pos="bottom"]{ opacity:1; transform:translate3d(calc(50vw - var(--r)), calc(100vh - var(--r)), 0); }
+.semi[data-pos="right"]{  opacity:1; transform:translate3d(calc(100vw - var(--r)), calc(50vh - var(--r)), 0); }
+.semi[data-pos="left"]{   opacity:1; transform:translate3d(calc(var(--r) * -1), calc(50vh - var(--r)), 0); }
+@supports (height:100dvh){
+  .semi[data-pos="bottom"]{ transform:translate3d(calc(50vw - var(--r)), calc(100dvh - var(--r)), 0); }
+  .semi[data-pos="right"]{  transform:translate3d(calc(100vw - var(--r)), calc(50dvh - var(--r)), 0); }
+  .semi[data-pos="left"]{   transform:translate3d(calc(var(--r) * -1), calc(50dvh - var(--r)), 0); }
 }
 
-/* visibili */
-.semi.visible {
-  opacity:1;
-}
-
-/* POSIZIONI SEMICERCHI PER SEZIONE */
-section:nth-child(2) .semi{ top:-100px; left:50%; transform:translateX(-50%); clip-path: ellipse(50% 50% at 50% 100%); }
-section:nth-child(3) .semi{ bottom:-100px; left:50%; transform:translateX(-50%); clip-path: ellipse(50% 50% at 50% 0%); }
-section:nth-child(4) .semi{ right:-100px; top:50%; transform:translateY(-50%); clip-path: ellipse(50% 50% at 0% 50%); }
-section:nth-child(5) .semi{ left:-100px; top:50%; transform:translateY(-50%); clip-path: ellipse(50% 50% at 100% 50%); }
-section:nth-child(6) .semi{ top:-100px; left:50%; transform:translateX(-50%); clip-path: ellipse(50% 50% at 50% 100%); }
-section:nth-child(7) .semi{ top:-100px; left:50%; transform:translateX(-50%); clip-path: ellipse(50% 50% at 50% 100%); }
-
-/* PULSARE GRADUALE */
-@keyframes semiPulse {
-  0% { opacity:0.02; transform: scale(1); }
-  50% { opacity:0.035; transform: scale(1.03); }
-  100% { opacity:0.02; transform: scale(1); }
-}
-
-/* SCROLL INDICATOR */
+/* ---------- Indicatore di scroll ---------- */
 .scroll-indicator{
-  position:fixed;
-  bottom:30px;
-  left:50%;
-  transform:translateX(-50%);
-  width:24px;
-  height:40px;
-  border:2px solid rgba(255,255,255,.3);
-  border-radius:12px;
-  display:flex;
-  justify-content:center;
-  padding-top:5px;
-  z-index:100;
+  position:fixed; bottom:calc(24px + env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%);
+  width:24px; height:40px; border:2px solid var(--faint); border-radius:12px;
+  display:flex; justify-content:center; padding-top:5px;
+  z-index:5; pointer-events:none; transition:opacity .3s ease;
 }
-.scroll-indicator span{
-  width:4px;
-  height:8px;
-  background:white;
-  border-radius:2px;
-  animation:scrollAnim 1.4s infinite;
-}
+.scroll-indicator.off{ opacity:0; }
+.scroll-indicator span{ width:4px; height:8px; background:var(--fg); border-radius:2px; animation:scrollAnim 1.4s infinite; }
 @keyframes scrollAnim{
-  0%{opacity:0; transform:translateY(0);}
-  50%{opacity:1; transform:translateY(12px);}
-  100%{opacity:0; transform:translateY(0);}
+  0%{ opacity:0; transform:translateY(0); }
+  50%{ opacity:1; transform:translateY(12px); }
+  100%{ opacity:0; transform:translateY(0); }
+}
+
+/* ---------- Dissolvenza leggera ---------- */
+.js .fade{ opacity:0; transform:translateY(14px); transition:opacity .6s ease, transform .6s ease; }
+.js .fade.in{ opacity:1; transform:none; }
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior:auto; }
+  .js .fade{ opacity:1; transform:none; transition:none; }
+  .semi{ transition:opacity .3s ease; }
+  .scroll-indicator span{ animation:none; opacity:1; }
 }
 </style>
+
+<script>
+/* Applica subito tema e lingua per evitare lampi */
+(function(){
+  var d=document.documentElement;
+  d.className+=' js';
+  var t=null,l=null;
+  try{ t=localStorage.getItem('dm-theme'); l=localStorage.getItem('dm-lang'); }catch(e){}
+  if(t==='dark'||t==='light') d.setAttribute('data-theme',t);
+  if(l!=='it'&&l!=='en'){
+    l=((navigator.language||'en').toLowerCase().indexOf('it')===0)?'it':'en';
+  }
+  d.setAttribute('lang',l);
+})();
+</script>
 </head>
 <body>
 
-<div class="scroll-indicator"><span></span></div>
-<div class="scroll-container">
+<div class="semi" id="semi" aria-hidden="true"></div>
+<div class="scroll-indicator" id="scrollHint" aria-hidden="true"><span></span></div>
 
-<section>
-  <div class="container">
-    <h1>default<span class="dot">.</span></h1>
-    <p>restoring the body's basic functions</p>
+<header class="hero" data-pos="none">
+  <div class="wrap">
+    <div class="topbar">
+      <button class="pill" id="themeBtn" type="button" aria-label="Theme"></button>
+      <button class="pill" id="langBtn" type="button" aria-label="Language / Lingua"></button>
+    </div>
+    <div class="brand">
+      <img class="logo" src="assets/logo-default.png" alt="Default" width="614" height="111">
+      <p class="tagline"><span lang="en">Restoring the body's basic functions</span><span lang="it">Ripristinare le funzioni di base del corpo</span></p>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section class="s" id="what" data-pos="top">
+  <div class="wrap">
+    <div class="eyebrow fade"><span class="dot" aria-hidden="true"></span><span>01 / 07</span></div>
+    <h2 class="fade"><span lang="en">What</span><span lang="it">Cosa</span></h2>
+    <div class="body fade">
+      <div lang="en">
+        <p class="lead">Default is not a new method.</p>
+        <p>It is a return to what the body already knows before comfort, inactivity, and habits reduce its capabilities.</p>
+        <p class="after">It does not train isolated muscles.</p>
+        <p class="key">It restores integrated functions.</p>
+        <p>Strength, mobility, coordination, balance, breathing work together, as they should.</p>
+      </div>
+      <div lang="it">
+        <p class="lead">Default non è un metodo nuovo.</p>
+        <p>È un ritorno a ciò che il corpo già sa, prima che comodità, inattività e abitudini ne riducano le capacità.</p>
+        <p class="after">Non allena muscoli isolati.</p>
+        <p class="key">Ripristina funzioni integrate.</p>
+        <p>Forza, mobilità, coordinazione, equilibrio, respiro lavorano insieme, come dovrebbero.</p>
+      </div>
+    </div>
   </div>
 </section>
 
-<section>
-  <div class="semi"></div>
-  <div class="container">
-    <h2>WHAT</h2>
-    <p>Default is not a new method.</p>
-    <p>It is a return to what the body already knows before comfort, inactivity, and habits reduce its capabilities.</p>
-    <p>It does not train isolated muscles.</p>
-    <p>It restores integrated functions.</p>
-    <p>Strength, mobility, coordination, balance, breathing work together, as they should.</p>
+<section class="s" id="how" data-pos="bottom">
+  <div class="wrap">
+    <div class="eyebrow fade"><span class="dot" aria-hidden="true"></span><span>02 / 07</span></div>
+    <h2 class="fade"><span lang="en">How</span><span lang="it">Come</span></h2>
+    <div class="body fade">
+      <div lang="en">
+        <p class="lead">Sessions last no more than 45 minutes.</p>
+        <p>No session is ever the same. Exercises may look similar, intensity adapts to the person.</p>
+        <p class="after label" style="margin-bottom:0">The work is based on</p>
+        <ul class="rows">
+          <li>time under tension (TUT)</li>
+          <li>quality of execution (TUA)</li>
+          <li>nasal breathing only</li>
+          <li>control before fatigue</li>
+        </ul>
+        <p class="after">Timed sets are containers. What happens inside — quality, focus, control — determines the work.</p>
+        <p class="key">The last repetition must be equal to or better than the first.</p>
+      </div>
+      <div lang="it">
+        <p class="lead">Le sessioni durano al massimo 45 minuti.</p>
+        <p>Nessuna sessione è mai uguale. Gli esercizi possono sembrare simili, l'intensità si adatta alla persona.</p>
+        <p class="after label" style="margin-bottom:0">Il lavoro si basa su</p>
+        <ul class="rows">
+          <li>tempo sotto tensione (TUT)</li>
+          <li>qualità dell'esecuzione (TUA)</li>
+          <li>respirazione solo dal naso</li>
+          <li>controllo prima della fatica</li>
+        </ul>
+        <p class="after">Le serie a tempo sono contenitori. Quello che accade dentro — qualità, attenzione, controllo — determina il lavoro.</p>
+        <p class="key">L'ultima ripetizione deve essere uguale o migliore della prima.</p>
+      </div>
+    </div>
   </div>
 </section>
 
-<section>
-  <div class="semi"></div>
-  <div class="container">
-    <h2>HOW</h2>
-    <p>Sessions last no more than 45 minutes.</p>
-    <p>No session is ever the same. Exercises may look similar, intensity adapts to the person.</p>
-    <p>The work is based on:</p>
-    <ul>
-      <li>time under tension (TUT)</li>
-      <li>quality of execution (TUA)</li>
-      <li>nasal breathing only</li>
-      <li>control before fatigue</li>
-    </ul>
-    <p>Timed sets are containers.
-       What happens inside — quality, focus, control — determines the work.</p>
-    <p>The last repetition must be equal to or better than the first.</p>
+<section class="s" id="five" data-pos="left">
+  <div class="wrap">
+    <div class="eyebrow fade"><span class="dot" aria-hidden="true"></span><span>03 / 07</span></div>
+    <h2 class="fade long">5A Framework</h2>
+    <div class="body fade">
+      <svg class="ring" viewBox="0 0 200 200" role="img" aria-label="5A Framework"><circle class="arc" cx="100" cy="100" r="80" stroke-dasharray="92.2 410.45" transform="rotate(-87 100 100)" opacity="1"/><circle class="arc" cx="100" cy="100" r="80" stroke-dasharray="92.2 410.45" transform="rotate(-15 100 100)" opacity="0.8"/><circle class="arc" cx="100" cy="100" r="80" stroke-dasharray="92.2 410.45" transform="rotate(57 100 100)" opacity="0.62"/><circle class="arc" cx="100" cy="100" r="80" stroke-dasharray="92.2 410.45" transform="rotate(129 100 100)" opacity="0.46"/><circle class="arc" cx="100" cy="100" r="80" stroke-dasharray="92.2 410.45" transform="rotate(201 100 100)" opacity="0.32"/><circle cx="100" cy="20" r="7" fill="var(--fg)"/><text x="100" y="110" text-anchor="middle">5A</text></svg>
+      <div lang="en">
+        <ol class="cycle">
+          <li><h3>Awaken</h3><p>Activate your attention and breathing. Prepare your body and mind to move intentionally.</p></li>
+          <li><h3>Align</h3><p>Organize posture, joint position, and structure. Set your body for safe and effective movement.</p></li>
+          <li><h3>Apply</h3><p>Perform each movement with intention. Focus on execution, not repetition.</p></li>
+          <li><h3>Adjust</h3><p>Correct errors in real time. Refine alignment, tension, and control as you move.</p></li>
+          <li><h3>Assess</h3><p>Observe and reflect. Check if quality and attention were maintained. Use insights to guide the next cycle.</p></li>
+        </ol>
+      </div>
+      <div lang="it">
+        <ol class="cycle">
+          <li><h3>Awaken</h3><p>Attiva l'attenzione e il respiro. Prepara corpo e mente a muoversi con intenzione.</p></li>
+          <li><h3>Align</h3><p>Organizza postura, posizione delle articolazioni e struttura. Prepara il corpo a un movimento sicuro ed efficace.</p></li>
+          <li><h3>Apply</h3><p>Esegui ogni movimento con intenzione. Concentrati sull'esecuzione, non sulla ripetizione.</p></li>
+          <li><h3>Adjust</h3><p>Correggi gli errori in tempo reale. Affina allineamento, tensione e controllo mentre ti muovi.</p></li>
+          <li><h3>Assess</h3><p>Osserva e rifletti. Verifica se qualità e attenzione sono state mantenute. Usa ciò che hai capito per guidare il ciclo successivo.</p></li>
+        </ol>
+      </div>
+    </div>
   </div>
 </section>
 
-<section>
-  <div class="semi"></div>
-  <div class="container">
-    <h2>PRACTICE</h2>
-    <p>Work happens on the ground and standing.</p>
-    <p>In quadruped positions. In suspension.</p>
-    <p>With bodyweight and minimal tools — rings, rope, kettlebell.</p>
-    <p>Slow movements. Explosive movements. Continuous movement.</p>
-    <p>Strength, mobility, and flow in the same session.</p>
-    <p>Some days you push. Some days you explore. Some days you recover by moving.</p>
+<section class="s" id="practice" data-pos="right">
+  <div class="wrap">
+    <div class="eyebrow fade"><span class="dot" aria-hidden="true"></span><span>04 / 07</span></div>
+    <h2 class="fade"><span lang="en">Practice</span><span lang="it">Pratica</span></h2>
+    <div class="body fade">
+      <div lang="en">
+        <p class="lead">Work happens on the ground and standing.</p>
+        <p>In quadruped positions. In suspension.</p>
+        <p>With bodyweight and minimal tools — rings, rope, kettlebell.</p>
+        <p>Slow movements. Explosive movements. Continuous movement.</p>
+        <p class="key">Strength, mobility, and flow in the same session.</p>
+        <p>Some days you push. Some days you explore. Some days you recover by moving.</p>
+      </div>
+      <div lang="it">
+        <p class="lead">Si lavora a terra e in piedi.</p>
+        <p>In quadrupedia. In sospensione.</p>
+        <p>A corpo libero e con pochi attrezzi — anelli, corda, kettlebell.</p>
+        <p>Movimenti lenti. Movimenti esplosivi. Movimento continuo.</p>
+        <p class="key">Forza, mobilità e flow nella stessa sessione.</p>
+        <p>Alcuni giorni spingi. Alcuni giorni esplori. Alcuni giorni recuperi muovendoti.</p>
+      </div>
+    </div>
   </div>
 </section>
 
-<section>
-  <div class="semi"></div>
-  <div class="container">
-    <h2>SELF-ASSESSMENT</h2>
-    <p>Default requires attention.</p>
-    <p>You do not follow instructions blindly.</p>
-    <p>You learn to assess:</p>
-    <ul>
-      <li>how you breathe</li>
-      <li>how you move</li>
-      <li>when to stop</li>
-      <li>when to push</li>
-    </ul>
-    <p>The goal is not endurance.</p>
-    <p>The goal is sensing what works and what doesn’t.</p>
+<section class="s" id="self" data-pos="left">
+  <div class="wrap">
+    <div class="eyebrow fade"><span class="dot" aria-hidden="true"></span><span>05 / 07</span></div>
+    <h2 class="fade long"><span lang="en">Self-assessment</span><span lang="it">Autovalutazione</span></h2>
+    <div class="body fade">
+      <div lang="en">
+        <p class="lead">Default requires attention.</p>
+        <p>You do not follow instructions blindly.</p>
+        <p class="after label" style="margin-bottom:0">You learn to assess</p>
+        <ul class="rows">
+          <li>how you breathe</li>
+          <li>how you move</li>
+          <li>when to stop</li>
+          <li>when to push</li>
+        </ul>
+        <p class="after">The goal is not endurance.</p>
+        <p class="key">The goal is sensing what works and what doesn’t.</p>
+        <p>Self-assessment is the foundation of TUA.</p>
+      </div>
+      <div lang="it">
+        <p class="lead">Default richiede attenzione.</p>
+        <p>Non segui le istruzioni alla cieca.</p>
+        <p class="after label" style="margin-bottom:0">Impari a valutare</p>
+        <ul class="rows">
+          <li>come respiri</li>
+          <li>come ti muovi</li>
+          <li>quando fermarti</li>
+          <li>quando spingere</li>
+        </ul>
+        <p class="after">L'obiettivo non è la resistenza.</p>
+        <p class="key">L'obiettivo è sentire cosa funziona e cosa no.</p>
+        <p>L'autovalutazione è il fondamento della TUA.</p>
+      </div>
+    </div>
   </div>
 </section>
 
-<section>
-  <div class="semi"></div>
-  <div class="container">
-    <h2>WHO</h2>
-    <p>Default is for people who:</p>
-    <ul>
-      <li>have experienced pain or stiffness</li>
-      <li>value quality over quantity</li>
-      <li>want to move better, for longer</li>
-    </ul>
-    <p>It is not for those who:</p>
-    <ul>
-      <li>look for shortcuts</li>
-      <li>just want to sweat</li>
-      <li>delegate everything to someone else</li>
-    </ul>
+<section class="s" id="who" data-pos="top">
+  <div class="wrap">
+    <div class="eyebrow fade"><span class="dot" aria-hidden="true"></span><span>06 / 07</span></div>
+    <h2 class="fade"><span lang="en">Who</span><span lang="it">Per chi</span></h2>
+    <div class="body fade">
+      <div lang="en">
+        <p class="label">Default is for people who</p>
+        <ul class="rows">
+          <li>have experienced pain or stiffness</li>
+          <li>value quality over quantity</li>
+          <li>want to move better, for longer</li>
+        </ul>
+        <p class="label">It is not for those who</p>
+        <ul class="rows no">
+          <li>look for shortcuts</li>
+          <li>just want to sweat</li>
+          <li>delegate everything to someone else</li>
+        </ul>
+      </div>
+      <div lang="it">
+        <p class="label">Default è per chi</p>
+        <ul class="rows">
+          <li>ha provato dolore o rigidità</li>
+          <li>preferisce la qualità alla quantità</li>
+          <li>vuole muoversi meglio, più a lungo</li>
+        </ul>
+        <p class="label">Non è per chi</p>
+        <ul class="rows no">
+          <li>cerca scorciatoie</li>
+          <li>vuole solo sudare</li>
+          <li>delega tutto a qualcun altro</li>
+        </ul>
+      </div>
+    </div>
   </div>
 </section>
 
-<section>
-  <div class="semi"></div>
-  <div class="container">
-    <h1>default<span class="dot">.</span></h1>
-    <p><a href="https://calendly.com/default-movement/30min" target="_blank">Let's Start</a></p>
+<section class="s" id="format" data-pos="bottom">
+  <div class="wrap">
+    <div class="eyebrow fade"><span class="dot" aria-hidden="true"></span><span>07 / 07</span></div>
+    <h2 class="fade"><span lang="en">Format</span><span lang="it">Format</span></h2>
+    <div class="body fade">
+      <div lang="en">
+        <p class="lead">Sessions are in person.</p>
+        <p>One-to-one or small groups.</p>
+        <p class="after">It is not an online course. It cannot be standardized. It is not the same for everyone.</p>
+        <p class="key">It is practice, presence, and continuity.</p>
+      </div>
+      <div lang="it">
+        <p class="lead">Le sessioni sono in presenza.</p>
+        <p>Individuali o in piccoli gruppi.</p>
+        <p class="after">Non è un corso online. Non si può standardizzare. Non è uguale per tutti.</p>
+        <p class="key">È pratica, presenza e continuità.</p>
+      </div>
+    </div>
   </div>
 </section>
 
-</div>
+</main>
+
+<footer class="closing" id="start" data-pos="top">
+  <div class="wrap">
+    <span class="dot big fade" role="img" aria-label="Default"></span>
+    <div class="row fade">
+      <a class="btn" href="https://calendly.com/default-movement/30min" target="_blank" rel="noopener"><span lang="en">Let's Start</span><span lang="it">Iniziamo</span></a>
+    </div>
+  </div>
+</footer>
 
 <script>
-const observer=new IntersectionObserver(entries=>{
-  entries.forEach(entry=>{
-    const items=entry.target.querySelectorAll("h1,h2,p,li,.semi");
-    if(entry.isIntersecting){
-      items.forEach((el,i)=>{
-        setTimeout(()=>el.classList.add("visible"),i*80)
-      });
-    } else {
-      items.forEach(el=>el.classList.remove("visible"));
-    }
+(function(){
+  var d=document.documentElement;
+  function save(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+
+  /* Lingua */
+  var langBtn=document.getElementById('langBtn');
+  function paintLang(){ var l=d.getAttribute('lang'); langBtn.textContent=(l==='it')?'EN':'IT'; }
+  langBtn.addEventListener('click',function(){
+    var n=d.getAttribute('lang')==='it'?'en':'it';
+    d.setAttribute('lang',n); save('dm-lang',n); paintLang(); paintTheme();
   });
-},{threshold:0.4});
 
-document.querySelectorAll("section").forEach(s=>observer.observe(s));
+  /* Tema: auto → scuro → chiaro */
+  var themeBtn=document.getElementById('themeBtn');
+  var names={ en:{auto:'Auto',dark:'Dark',light:'Light'}, it:{auto:'Auto',dark:'Scuro',light:'Chiaro'} };
+  function paintTheme(){
+    var t=d.getAttribute('data-theme')||'auto';
+    themeBtn.textContent=names[d.getAttribute('lang')==='it'?'it':'en'][t];
+  }
+  themeBtn.addEventListener('click',function(){
+    var t=d.getAttribute('data-theme')||'auto';
+    var n=(t==='auto')?'dark':(t==='dark')?'light':'auto';
+    d.setAttribute('data-theme',n); save('dm-theme',n); paintTheme();
+  });
+  paintLang(); paintTheme();
 
-window.addEventListener("load",()=>{
-  const title=document.querySelector("h1");
-  setTimeout(()=>title.classList.add("visible"),300);
-});
+  /* Dissolvenza all'ingresso */
+  var items=document.querySelectorAll('.fade');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    },{threshold:.12});
+    items.forEach(function(el){ io.observe(el); });
+  } else { items.forEach(function(el){ el.classList.add('in'); }); }
+
+  /* Semicerchio: segue la sezione che attraversa la metà dello schermo */
+  var semi=document.getElementById('semi'), hint=document.getElementById('scrollHint'), end=document.getElementById('start');
+  if('IntersectionObserver' in window){
+    var mid=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting) semi.setAttribute('data-pos', e.target.getAttribute('data-pos')); });
+    },{rootMargin:'-50% 0px -50% 0px'});
+    document.querySelectorAll('[data-pos]').forEach(function(el){ mid.observe(el); });
+    /* Indicatore di scroll: sparisce arrivati in fondo */
+    new IntersectionObserver(function(es){ hint.classList.toggle('off', es[0].isIntersecting); },{threshold:.35}).observe(end);
+  }
+})();
 </script>
-
 </body>
 </html>
