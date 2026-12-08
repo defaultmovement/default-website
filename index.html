@@ -58,19 +58,19 @@ body{
   font-size:16px; line-height:1.5; font-weight:400;
   min-height:100vh; overflow-x:hidden;
 }
-.hero, main, footer{ position:relative; z-index:1; }
+.hero, .tag, main, footer{ position:relative; z-index:1; }
 a{ color:inherit; }
-.wrap{ width:100%; max-width:640px; margin:0 auto; padding:0 20px; position:relative; }
+.wrap{ width:100%; max-width:640px; margin:0 auto; padding:0 20px; position:relative; text-align:center; }
 
 /* ---------- Testata ---------- */
-.hero{ position:relative; overflow:hidden; padding-bottom:56px; }
+.hero{ position:relative; min-height:100vh; min-height:100svh; display:flex; align-items:center; justify-content:center; }
+.tag{ padding:72px 0 64px; }
 /* Il puntino: cerchio pieno e intero, secondo logo di Default */
 .dot{ display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--fg); flex:none; }
 .dot.big{ width:40px; height:40px; }
 .topbar{
-  position:relative; z-index:1;
-  display:flex; justify-content:flex-end; gap:8px;
-  padding-top:calc(16px + env(safe-area-inset-top));
+  position:absolute; z-index:2; top:calc(16px + env(safe-area-inset-top)); right:20px;
+  display:flex; gap:8px;
 }
 .pill{
   font:inherit; font-size:13px; font-weight:500; letter-spacing:.06em; text-transform:uppercase;
@@ -80,10 +80,10 @@ a{ color:inherit; }
 }
 .pill:focus-visible, .btn:focus-visible, a:focus-visible{ outline:2px solid var(--fg); outline-offset:3px; }
 
-.brand{ position:relative; z-index:1; margin-top:72px; }
+.brand{ display:flex; flex-direction:column; align-items:center; gap:44px; }
 .logo{ display:block; width:min(74vw, 340px); height:auto; filter:var(--logo-filter); }
 .tagline{
-  margin-top:28px; max-width:18em;
+  margin:0 auto; max-width:18em;
   font-family:"Archivo", "Inter", system-ui, sans-serif; font-stretch:125%;
   font-weight:600; letter-spacing:-.02em; line-height:1.1; text-wrap:balance;
   font-size:clamp(24px, 7vw, 32px);
@@ -94,7 +94,7 @@ a{ color:inherit; }
 section.s{ border-top:1px solid var(--line); padding:44px 0 52px; }
 .eyebrow{
   font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--mute);
-  display:flex; align-items:center; gap:10px; margin-bottom:14px;
+  display:flex; align-items:center; justify-content:center; gap:10px; margin-bottom:14px;
 }
 h2{
   font-family:"Archivo", "Inter", system-ui, sans-serif; font-stretch:125%;
@@ -103,14 +103,14 @@ h2{
   margin-bottom:24px; overflow-wrap:anywhere; hyphens:auto;
 }
 h2.long{ font-size:clamp(26px, 7.4vw, 44px); }
-.body p{ color:var(--mute); font-weight:300; margin-bottom:12px; max-width:34em; }
+.body p{ color:var(--mute); font-weight:300; margin:0 auto 12px; max-width:34em; }
 .body p.lead{ color:var(--fg); font-weight:400; font-size:18px; line-height:1.4; margin-bottom:16px; }
 .body p.after{ margin-top:22px; }
 .body p.key{ color:var(--fg); font-weight:500; }
 
 .rows{ list-style:none; margin:14px 0 4px; border-top:1px solid var(--line); }
 .rows li{
-  display:flex; align-items:center; gap:14px;
+  display:flex; align-items:center; justify-content:center; gap:14px;
   padding:14px 0; border-bottom:1px solid var(--line);
   font-size:17px; font-weight:400; color:var(--fg);
 }
@@ -124,18 +124,18 @@ h2.long{ font-size:clamp(26px, 7.4vw, 44px); }
 
 
 /* ---------- 5A Framework ---------- */
-.ring{ display:block; width:min(62vw,240px); height:auto; margin:4px 0 28px; }
+.ring{ display:block; width:min(62vw,240px); height:auto; margin:4px auto 28px; }
 .ring .arc{ fill:none; stroke:var(--fg); stroke-width:14; }
 .ring text{ fill:var(--fg); font-family:"Archivo","Inter",system-ui,sans-serif; font-stretch:125%; font-weight:600; font-size:30px; letter-spacing:-.02em; }
 .cycle{ list-style:none; margin:6px 0 0; border-top:1px solid var(--line); counter-reset:a; }
 .cycle li{ padding:16px 0 18px; border-bottom:1px solid var(--line); counter-increment:a; }
 .cycle h3{
-  display:flex; align-items:baseline; gap:12px;
+  display:flex; align-items:baseline; justify-content:center; gap:12px;
   font-family:"Archivo","Inter",system-ui,sans-serif; font-stretch:125%; font-weight:600;
   letter-spacing:-.02em; line-height:1.1; font-size:clamp(22px,6.4vw,28px); margin-bottom:6px;
 }
 .cycle h3::before{ content:counter(a); font-family:"Inter",system-ui,sans-serif; font-stretch:100%; font-size:12px; font-weight:500; letter-spacing:.12em; color:var(--mute); }
-.cycle p{ margin:0 !important; color:var(--mute); font-weight:300; }
+.cycle p{ margin:0 auto !important; color:var(--mute); font-weight:300; }
 
 /* ---------- Pulsanti ---------- */
 .btn{
@@ -148,17 +148,18 @@ h2.long{ font-size:clamp(26px, 7.4vw, 44px); }
 
 /* ---------- Chiusura ---------- */
 .closing{ border-top:1px solid var(--line); padding:56px 0 24px; }
-.closing .dot.big{ margin-bottom:32px; }
-.closing .row{ display:flex; flex-wrap:wrap; gap:10px; }
+.closing .dot.big{ display:block; margin:0 auto 32px; }
+.closing .row{ display:flex; flex-wrap:wrap; justify-content:center; gap:10px; }
 .foot{ margin-top:40px; font-size:12px; color:var(--mute); letter-spacing:.04em; }
 
 /* ---------- Semicerchio ----------
    Un solo cerchio fisso, mezzo fuori dallo schermo. Cambia lato da una
    sezione all'altra (alto, basso, destra, sinistra) scivolando via.
    Si anima solo con transform/opacity: nessuna animazione continua. */
+.semi-clip{ position:fixed; inset:0; overflow:hidden; pointer-events:none; z-index:0; }
 .semi{
   --d:220px; --r:110px;
-  position:fixed; top:0; left:0; width:var(--d); height:var(--d); border-radius:50%;
+  position:absolute; top:0; left:0; width:var(--d); height:var(--d); border-radius:50%;
   background:var(--surface); z-index:0; pointer-events:none; opacity:0;
   transform:translate3d(calc(50vw - var(--r)), calc(var(--r) * -1), 0);
   transition:transform .9s cubic-bezier(.4,0,.2,1), opacity .6s ease;
@@ -217,21 +218,25 @@ h2.long{ font-size:clamp(26px, 7.4vw, 44px); }
 </head>
 <body>
 
-<div class="semi" id="semi" aria-hidden="true"></div>
+<div class="semi-clip" aria-hidden="true"><div class="semi" id="semi"></div></div>
 <div class="scroll-indicator" id="scrollHint" aria-hidden="true"><span></span></div>
 
 <header class="hero" data-pos="none">
-  <div class="wrap">
-    <div class="topbar">
-      <button class="pill" id="themeBtn" type="button" aria-label="Theme"></button>
-      <button class="pill" id="langBtn" type="button" aria-label="Language / Lingua"></button>
-    </div>
-    <div class="brand">
-      <img class="logo" src="assets/logo-default.png" alt="Default" width="614" height="111">
-      <p class="tagline"><span lang="en">Restoring the body's basic functions</span><span lang="it">Ripristinare le funzioni di base del corpo</span></p>
-    </div>
+  <div class="topbar">
+    <button class="pill" id="themeBtn" type="button" aria-label="Theme"></button>
+    <button class="pill" id="langBtn" type="button" aria-label="Language / Lingua"></button>
+  </div>
+  <div class="brand">
+    <img class="logo" src="assets/logo-default.png" alt="Default" width="614" height="111">
+    <span class="dot big" role="img" aria-label="Default"></span>
   </div>
 </header>
+
+<div class="tag" data-pos="none">
+  <div class="wrap">
+    <p class="tagline fade"><span lang="en">Restoring the body's basic functions</span><span lang="it">Ripristinare le funzioni di base del corpo</span></p>
+  </div>
+</div>
 
 <main>
 
