@@ -241,6 +241,40 @@ footer.closing{ border-top:0; padding:0 0 40px; }
   .rows li{ padding:7px 0; font-size:15px; }
   .label{ margin:10px 0 0; }
 }
+
+/* ---------- 5A: anello interattivo ---------- */
+.ring .seg{ cursor:pointer; }
+.ring .hit{ fill:none; stroke:transparent; stroke-width:30; pointer-events:stroke; }
+.ring .seg:focus{ outline:none; }
+.ring .seg:focus-visible .arc{ stroke-width:20; }
+.ring .lab{ fill:var(--bg); font-family:"Inter",system-ui,sans-serif; font-weight:600; font-size:8px; letter-spacing:.04em; text-transform:uppercase; pointer-events:none; }
+.ring .seg .lab{ fill:var(--fg); }
+.ring .mid{ font-size:26px; pointer-events:none; }
+.dots, .hint{ display:none; }
+.js .dots{ display:flex; justify-content:center; gap:2px; margin-top:6px; }
+.js .hint{ display:block; margin:0 auto; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--mute); }
+.d5{ width:36px; height:40px; background:none; border:0; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; }
+.d5::before{ content:""; width:8px; height:8px; border-radius:50%; border:1px solid var(--mute); }
+.d5[aria-pressed="true"]::before{ background:var(--fg); border-color:var(--fg); }
+.d5:focus-visible{ outline:2px solid var(--fg); outline-offset:-4px; border-radius:50%; }
+
+.js .stage{ position:relative; width:min(86vw, 50svh, 360px); aspect-ratio:1; margin:0 auto; }
+.js #five .stage .ring{ display:block !important; position:absolute; inset:0; width:100%; height:100%; margin:0;
+  transition:opacity .4s ease, transform .5s ease; }
+.js .ring .arc{ transition:opacity .4s ease; }
+.js .ring .lab{ transition:opacity .3s ease; }
+/* anello in secondo piano quando un passo è aperto */
+.js .stage.open .ring .arc{ opacity:.09 !important; }
+.js .stage.open .ring .seg.on .arc{ opacity:.24 !important; }
+.js .stage.open .ring .lab, .js .stage.open .ring .mid, .js .stage.open .ring .start{ opacity:0; }
+.js .stage > div[lang]{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; pointer-events:none; }
+.js .cycle{ border:0; margin:0; width:72%; }
+.js .cycle li{ display:none; border:0; padding:0; }
+.js .cycle li.on{ display:block; pointer-events:auto; cursor:pointer; animation:rise .4s ease both; }
+.js .cycle h3{ font-size:clamp(22px,7vw,30px); margin-bottom:8px; }
+.js .cycle p{ font-size:clamp(14px,4vw,16px); line-height:1.4; color:var(--fg); }
+@keyframes rise{ from{ opacity:0; transform:translateY(8px); } to{ opacity:1; transform:none; } }
+@media (prefers-reduced-motion: reduce){ .js .cycle li.on{ animation:none; } .js .stage .ring, .js .ring .arc{ transition:none; } }
 </style>
 
 <script>
@@ -345,8 +379,37 @@ footer.closing{ border-top:0; padding:0 0 40px; }
     <div class="eyebrow fade"><span class="dot" aria-hidden="true"></span><span>03 / 07</span></div>
     <h2 class="fade long">5A Framework</h2>
     <div class="body fade">
-      <svg class="ring" viewBox="0 0 200 200" role="img" aria-label="5A Framework"><circle class="arc" cx="100" cy="100" r="80" stroke-dasharray="92.2 410.45" transform="rotate(-87 100 100)" opacity="1"/><circle class="arc" cx="100" cy="100" r="80" stroke-dasharray="92.2 410.45" transform="rotate(-15 100 100)" opacity="0.8"/><circle class="arc" cx="100" cy="100" r="80" stroke-dasharray="92.2 410.45" transform="rotate(57 100 100)" opacity="0.62"/><circle class="arc" cx="100" cy="100" r="80" stroke-dasharray="92.2 410.45" transform="rotate(129 100 100)" opacity="0.46"/><circle class="arc" cx="100" cy="100" r="80" stroke-dasharray="92.2 410.45" transform="rotate(201 100 100)" opacity="0.32"/><circle cx="100" cy="20" r="7" fill="var(--fg)"/><text x="100" y="110" text-anchor="middle">5A</text></svg>
-      <div lang="en">
+      <div class="stage" id="stage">
+        <svg class="ring" viewBox="0 0 200 200" role="group" aria-label="5A Framework">
+      <g class="seg" role="button" tabindex="0" aria-label="Awaken" data-i="0">
+        <circle class="hit" cx="100" cy="100" r="88" stroke-dasharray="101.4 451.6" transform="rotate(-87 100 100)"/>
+        <circle class="arc" cx="100" cy="100" r="88" stroke-dasharray="101.4 451.6" transform="rotate(-87 100 100)" opacity="1"/>
+        <text class="lab" x="134.1" y="53.1" text-anchor="middle" dominant-baseline="central">Awaken</text>
+      </g>
+      <g class="seg" role="button" tabindex="0" aria-label="Align" data-i="1">
+        <circle class="hit" cx="100" cy="100" r="88" stroke-dasharray="101.4 451.6" transform="rotate(-15 100 100)"/>
+        <circle class="arc" cx="100" cy="100" r="88" stroke-dasharray="101.4 451.6" transform="rotate(-15 100 100)" opacity="0.8"/>
+        <text class="lab" x="155.2" y="117.9" text-anchor="middle" dominant-baseline="central">Align</text>
+      </g>
+      <g class="seg" role="button" tabindex="0" aria-label="Apply" data-i="2">
+        <circle class="hit" cx="100" cy="100" r="88" stroke-dasharray="101.4 451.6" transform="rotate(57 100 100)"/>
+        <circle class="arc" cx="100" cy="100" r="88" stroke-dasharray="101.4 451.6" transform="rotate(57 100 100)" opacity="0.62"/>
+        <text class="lab" x="100.0" y="158.0" text-anchor="middle" dominant-baseline="central">Apply</text>
+      </g>
+      <g class="seg" role="button" tabindex="0" aria-label="Adjust" data-i="3">
+        <circle class="hit" cx="100" cy="100" r="88" stroke-dasharray="101.4 451.6" transform="rotate(129 100 100)"/>
+        <circle class="arc" cx="100" cy="100" r="88" stroke-dasharray="101.4 451.6" transform="rotate(129 100 100)" opacity="0.46"/>
+        <text class="lab" x="44.8" y="117.9" text-anchor="middle" dominant-baseline="central">Adjust</text>
+      </g>
+      <g class="seg" role="button" tabindex="0" aria-label="Assess" data-i="4">
+        <circle class="hit" cx="100" cy="100" r="88" stroke-dasharray="101.4 451.6" transform="rotate(201 100 100)"/>
+        <circle class="arc" cx="100" cy="100" r="88" stroke-dasharray="101.4 451.6" transform="rotate(201 100 100)" opacity="0.32"/>
+        <text class="lab" x="65.9" y="53.1" text-anchor="middle" dominant-baseline="central">Assess</text>
+      </g>
+      <circle cx="100" cy="9" r="6" fill="var(--fg)" class="start"/>
+      <text class="mid" x="100" y="102" text-anchor="middle" dominant-baseline="central">5A</text>
+    </svg>
+        <div lang="en">
         <ol class="cycle">
           <li><h3>Awaken</h3><p>Activate your attention and breathing. Prepare your body and mind to move intentionally.</p></li>
           <li><h3>Align</h3><p>Organize posture, joint position, and structure. Set your body for safe and effective movement.</p></li>
@@ -354,8 +417,8 @@ footer.closing{ border-top:0; padding:0 0 40px; }
           <li><h3>Adjust</h3><p>Correct errors in real time. Refine alignment, tension, and control as you move.</p></li>
           <li><h3>Assess</h3><p>Observe and reflect. Check if quality and attention were maintained. Use insights to guide the next cycle.</p></li>
         </ol>
-      </div>
-      <div lang="it">
+        </div>
+        <div lang="it">
         <ol class="cycle">
           <li><h3>Awaken</h3><p>Attiva l'attenzione e il respiro. Prepara corpo e mente a muoversi con intenzione.</p></li>
           <li><h3>Align</h3><p>Organizza postura, posizione delle articolazioni e struttura. Prepara il corpo a un movimento sicuro ed efficace.</p></li>
@@ -363,7 +426,10 @@ footer.closing{ border-top:0; padding:0 0 40px; }
           <li><h3>Adjust</h3><p>Correggi gli errori in tempo reale. Affina allineamento, tensione e controllo mentre ti muovi.</p></li>
           <li><h3>Assess</h3><p>Osserva e rifletti. Verifica se qualità e attenzione sono state mantenute. Usa ciò che hai capito per guidare il ciclo successivo.</p></li>
         </ol>
+        </div>
       </div>
+      <div class="dots"><button class="d5" type="button" data-i="0" aria-label="Awaken" aria-pressed="false"></button><button class="d5" type="button" data-i="1" aria-label="Align" aria-pressed="false"></button><button class="d5" type="button" data-i="2" aria-label="Apply" aria-pressed="false"></button><button class="d5" type="button" data-i="3" aria-label="Adjust" aria-pressed="false"></button><button class="d5" type="button" data-i="4" aria-label="Assess" aria-pressed="false"></button></div>
+      <p class="hint"><span lang="en">Tap a section of the ring</span><span lang="it">Tocca una sezione dell'anello</span></p>
     </div>
   </div>
 </section>
@@ -534,6 +600,27 @@ footer.closing{ border-top:0; padding:0 0 40px; }
     },{threshold:.12});
     items.forEach(function(el){ io.observe(el); });
   } else { items.forEach(function(el){ el.classList.add('in'); }); }
+
+
+  /* 5A: tocca un arco (o un pallino) e il testo passa davanti all'anello */
+  var stage=document.getElementById('stage');
+  if(stage){
+    var segs=[].slice.call(stage.querySelectorAll('.seg')), dots5=[].slice.call(document.querySelectorAll('.d5')), cur=-1;
+    var paint=function(){
+      stage.classList.toggle('open',cur>=0);
+      segs.forEach(function(g,k){ g.classList.toggle('on',k===cur); });
+      dots5.forEach(function(d,k){ d.setAttribute('aria-pressed',k===cur?'true':'false'); });
+      [].forEach.call(stage.querySelectorAll('.cycle'),function(ol){ [].forEach.call(ol.children,function(li,k){ li.classList.toggle('on',k===cur); }); });
+    };
+    var pick=function(k){ cur=(cur===k)?-1:k; paint(); };
+    segs.forEach(function(g,k){
+      g.addEventListener('click',function(){ pick(k); });
+      g.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); pick(k); } });
+    });
+    dots5.forEach(function(d,k){ d.addEventListener('click',function(){ pick(k); }); });
+    stage.addEventListener('click',function(e){ if(e.target.closest && e.target.closest('.cycle li')){ cur=-1; paint(); } });
+    document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&cur>=0){ cur=-1; paint(); } });
+  }
 
   /* Semicerchio: segue la sezione che attraversa la metà dello schermo */
   var semi=document.getElementById('semi'), hint=document.getElementById('scrollHint'), end=document.getElementById('start');
