@@ -272,6 +272,7 @@ footer.closing{ border-top:0; padding:0 0 40px; }
 .js .cycle li{ display:none; border:0; padding:0; }
 .js .cycle li.on{ display:block; pointer-events:auto; cursor:pointer; animation:rise .4s ease both; }
 .js .cycle h3{ font-size:clamp(22px,7vw,30px); margin-bottom:8px; }
+.js .cycle h3::before{ display:none; }
 .js .cycle p{ font-size:clamp(14px,4vw,16px); line-height:1.4; color:var(--fg); }
 @keyframes rise{ from{ opacity:0; transform:translateY(8px); } to{ opacity:1; transform:none; } }
 @media (prefers-reduced-motion: reduce){ .js .cycle li.on{ animation:none; } .js .stage .ring, .js .ring .arc{ transition:none; } }
